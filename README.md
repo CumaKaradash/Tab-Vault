@@ -1,4 +1,4 @@
-# Sessiz Sekme Kasası — Tab Vault
+# Silent Tab Vault — Tab Vault
 
 A Chrome tab manager dressed as a gothic, dark, chaotic work of art.
 It puts idle tabs to sleep, tracks RAM savings, groups tabs automatically, and searches everything instantly with `Ctrl+K`.
