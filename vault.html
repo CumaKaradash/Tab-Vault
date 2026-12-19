@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab Vault — Karanlık Sunak</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="vault.css">
+</head>
+<body class="dash">
+  <div class="bg-art" aria-hidden="true">
+    <span class="bg-word bw-1">VAULT</span>
+    <span class="bg-word bw-2">MEMENTO</span>
+    <span class="bg-rune br-1">☾</span>
+    <span class="bg-rune br-2">✞</span>
+    <span class="bg-rune br-3">✦</span>
+    <span class="bg-rune br-4">❦</span>
+    <span class="bg-ring"></span>
+    <span class="bg-thread"></span>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee-track" id="ticker-track"></div>
+    </div>
+  </div>
+
+  <header class="dash-header">
+    <div class="brand">
+      <span class="brand-sigil" aria-hidden="true">✠</span>
+      <div>
+        <div class="kicker" data-i18n="kicker"></div>
+        <h1>Tab <em>Vault</em></h1>
+      </div>
+    </div>
+    <button class="search-trigger" id="open-search" type="button">
+      <span class="st-icon">⌕</span>
+      <span class="st-text" data-i18n="palettePlaceholder"></span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="header-meta">
+      <div class="meta-row">
+        <span class="kicker" data-i18n="language"></span>
+        <select id="lang-select" class="ritual-select lang-select" aria-label="Dil" data-i18n-aria="language">
+          <option value="tr">TR</option>
+          <option value="en">EN</option>
+          <option value="it">IT</option>
+          <option value="de">DE</option>
+        </select>
+      </div>
+      <strong id="clock">--:--:--</strong>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="poster-grid">
+      <article class="poster">
+        <span class="corner c-tl" aria-hidden="true">✠</span>
+        <span class="corner c-tr" aria-hidden="true">✠</span>
+        <span class="corner c-bl" aria-hidden="true">✠</span>
+        <span class="corner c-br" aria-hidden="true">✠</span>
+        <div class="poster-index"><span>PLATE № 013</span><span>MDCCCLXVI</span></div>
+        <h2 class="poster-title">MEMENTO<br><em>MORI</em></h2>
+        <p class="poster-sub"><span data-i18n="posterSubA"></span><br><span data-i18n="posterSubB"></span></p>
+        <div class="poster-runes" aria-hidden="true">☾ ✦ ✞ ❦ † ◈ ✧ ☽</div>
+      </article>
+
+      <article class="ram-card">
+        <div class="card-head">
+          <span class="eyebrow" data-i18n="ramSaved"></span>
+          <span class="glyph card-orn" aria-hidden="true">❦</span>
+        </div>
+        <div class="ram-number"><span id="saved-mb">0</span><small>MB</small></div>
+        <div class="ram-gauge"><i id="ram-gauge-fill"></i></div>
+        <div class="ram-foot">
+          <span><span data-i18n="ramFootSession"></span> <b id="session-mb">0</b> MB</span>
+          <span><span data-i18n="ramFootFrozen"></span> <b id="frozen-count">0</b></span>
+          <span><span data-i18n="ramFootView"></span> <b id="mem-hint">—</b></span>
+        </div>
+      </article>
+
+      <article class="collage-stats">
+        <div class="stat-tile tilt-a"><span class="stat-glyph">☾</span><span id="open-count">0</span><label data-i18n="statOpenLong"></label></div>
+        <div class="stat-tile tilt-b"><span class="stat-glyph">✦</span><span id="asleep-count">0</span><label data-i18n="statAsleepLong"></label></div>
+        <div class="stat-tile tilt-c"><span class="stat-glyph">†</span><span id="vault-count">0</span><label data-i18n="statVaultLong"></label></div>
+        <div class="stat-tile tilt-d"><span class="stat-glyph">✞</span><span id="archived-total">0</span><label data-i18n="statArchived"></label></div>
+      </article>
+    </section>
+
+    <section class="command-strip">
+      <button class="btn primary" id="freeze-all" data-i18n="freezeSmart"></button>
+      <button class="btn" id="group-all" data-i18n="groupLong"></button>
+      <button class="btn ghost" id="refresh" data-i18n="refreshBtn"></button>
+      <button class="btn ghost danger" id="reset-stats" data-i18n="resetChronicle"></button>
+      <div class="strip-quote"><em data-i18n="stripQuote"></em></div>
+    </section>
+
+    <div class="bento">
+      <section class="panel tabs-panel">
+        <header class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="eyebrowLegion"></span>
+            <h2 data-i18n="openTabsHeading"></h2>
+          </div>
+          <div class="filter-pills" id="tab-filters" role="group" aria-label="Sekme filtresi" data-i18n-aria="filterAria">
+            <button data-filter="all" class="on" data-i18n="filterAll"></button>
+            <button data-filter="awake" data-i18n="filterAwake"></button>
+            <button data-filter="asleep" data-i18n="filterAsleep"></button>
+            <button data-filter="audible" data-i18n="filterAudible"></button>
+          </div>
+        </header>
+        <div id="tab-list" class="dash-list"></div>
+      </section>
+
+      <aside class="side-col">
+        <section class="panel vault-panel">
+          <header class="section-head">
+            <div><span class="eyebrow" data-i18n="eyebrowVault"></span><h2 data-i18n="vaultHeading"></h2></div>
+            <span class="badge" id="vault-meta">0</span>
+          </header>
+          <div id="vault-list" class="vault-list"></div>
+        </section>
+
+        <section class="panel history-panel">
+          <header class="section-head">
+            <div><span class="eyebrow" data-i18n="eyebrowChronicle"></span><h2 data-i18n="headingRamRecovery"></h2></div>
+          </header>
+          <div class="history-chart" id="history-chart"></div>
+          <div class="history-note"><span data-i18n="historyLast"></span> <span id="history-count">0</span> <span data-i18n="historyEvents"></span> · <span data-i18n="historyTotal"></span> <b id="history-total">0</b> MB</div>
+        </section>
+
+        <section class="panel ritual-panel">
+          <header class="section-head">
+            <div><span class="eyebrow" data-i18n="eyebrowRitual"></span><h2 data-i18n="headingSettings"></h2></div>
+          </header>
+          <div class="setting-row">
+            <label class="switch"><input type="checkbox" id="opt-autofreeze"><span class="track"></span><span data-i18n="autoFreezeLong"></span></label>
+            <select id="opt-minutes" class="ritual-select" title="Boşta kalma süresi" data-i18n-title="idleTitle">
+              <option value="5">5 dk</option>
+              <option value="15">15 dk</option>
+              <option value="30">30 dk</option>
+              <option value="60">60 dk</option>
+              <option value="180">3 sa</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label class="switch"><input type="checkbox" id="opt-autogroup"><span class="track"></span><span data-i18n="autoGroupLong"></span></label>
+          </div>
+          <div class="setting-row">
+            <label class="switch"><input type="checkbox" id="opt-protect-pinned"><span class="track"></span><span data-i18n="protectPinned"></span></label>
+          </div>
+          <div class="setting-row">
+            <label class="switch"><input type="checkbox" id="opt-protect-audible"><span class="track"></span><span data-i18n="protectAudible"></span></label>
+          </div>
+          <div class="whitelist-box">
+            <label class="eyebrow" for="whitelist-input" data-i18n="whitelistLabel"></label>
+            <div class="whitelist-form">
+              <input id="whitelist-input" placeholder="ör. banka.com" data-i18n-placeholder="whitelistPlaceholder" autocomplete="off" spellcheck="false">
+              <button id="whitelist-add" class="btn ghost" type="button" data-i18n="addBtn"></button>
+            </div>
+            <div id="whitelist-list" class="chips"></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="dash-footer">
+    <span class="glyph">✦</span> <em data-i18n="kicker"></em> <span data-i18n="footerRest"></span> <span class="glyph">✦</span>
+  </footer>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" id="palette-backdrop"></div>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Hızlı arama" data-i18n-aria="paletteAria">
+      <div class="palette-top">
+        <span class="palette-sigil" aria-hidden="true">✠</span>
+        <input id="palette-input" type="text" placeholder="Sekme, kasa kaydı veya komut ara…" data-i18n-placeholder="palettePlaceholder" autocomplete="off" spellcheck="false">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="palette-results" id="palette-results"></div>
+      <div class="palette-foot">
+        <span><b>↑ ↓</b> <span data-i18n="pfNav"></span></span><span><b>↵</b> <span data-i18n="pfPick"></span></span><span><b>Ctrl K</b> <span data-i18n="pfCall"></span></span><span><span data-i18n="pfEscape"></span> <b>ESC</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="i18n.js"></script>
+  <script src="vault.js"></script>
+</body>
+</html>

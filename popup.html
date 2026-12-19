@@ -1,26 +1,107 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tab Manager</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab Vault — Sessiz Sekme Kasası</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="popup.css">
 </head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Tab Manager</h1>
-    </header>
-    
-    <main id="tab-list">
-      <!-- Dynamic cards go here -->
-      <div class="loading">Loading tabs...</div>
-    </main>
+<body class="popup">
+  <div class="edge-runes" aria-hidden="true">☾ ✦ ✞ ❦ † ◈ ✧ ☽</div>
 
-    <footer>
-      <p id="stats">Total: 0 Tabs</p>
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="kicker"><span class="glyph">✠</span> <span data-i18n="kicker"></span></span>
+      <div class="mast-tools">
+        <select id="lang-select" class="ritual-select lang-select" aria-label="Dil" data-i18n-aria="language">
+          <option value="tr">TR</option>
+          <option value="en">EN</option>
+          <option value="it">IT</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="icon-btn" id="open-dash" title="Karanlık Sunak'ı aç (tam sayfa)" data-i18n-title="openDashTitle">⤢</button>
+      </div>
+    </div>
+    <div class="logo-row">
+      <h1 class="logo">Tab <em>Vault</em></h1>
+      <span class="logo-seal" aria-hidden="true">MEMENTO<br>MORI</span>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="ticker-track"></div>
+    </div>
+  </header>
+
+  <main class="scroll">
+    <section class="oracle">
+      <div class="oracle-main">
+        <span class="eyebrow" data-i18n="ramSaved"></span>
+        <div class="big-number"><span id="saved-mb">0</span><small>MB</small></div>
+        <div class="substat"><span data-i18n="sessionPrefix"></span> <b id="session-mb">0</b> MB · <b id="frozen-count">0</b> <span data-i18n="soulsFrozen"></span></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><span id="open-count">0</span><label data-i18n="statOpen"></label></div>
+        <div class="stat"><span id="asleep-count">0</span><label data-i18n="statAsleep"></label></div>
+        <div class="stat"><span id="vault-count">0</span><label data-i18n="statVault"></label></div>
+      </div>
+      <span class="oracle-orn" aria-hidden="true">❦</span>
+    </section>
+
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="text" placeholder="Sekme veya kasa ara…" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchAria" aria-label="Hızlı arama" autocomplete="off" spellcheck="false">
+      <kbd>Ctrl K</kbd>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="freeze-all" data-i18n="freezeSmart"></button>
+      <button class="btn" id="group-all" data-i18n="groupShort"></button>
+      <button class="btn ghost" id="refresh" title="Yenile" data-i18n-title="refreshTitle">↻</button>
+    </div>
+
+    <div class="ritual-strip">
+      <label class="switch"><input type="checkbox" id="opt-autofreeze"><span class="track"></span><span data-i18n="autoFreeze"></span></label>
+      <select id="opt-minutes" class="ritual-select" title="Boşta kalma süresi" data-i18n-title="idleTitle">
+        <option value="5">5 dk</option>
+        <option value="15">15 dk</option>
+        <option value="30">30 dk</option>
+        <option value="60">60 dk</option>
+        <option value="180">3 sa</option>
+      </select>
+      <label class="switch"><input type="checkbox" id="opt-autogroup"><span class="track"></span><span data-i18n="autoGroup"></span></label>
+    </div>
+
+    <section class="panel" id="search-panel" hidden>
+      <div class="panel-head">
+        <h2><span class="glyph">//</span> <span data-i18n="searchResultsTitle"></span></h2>
+        <span class="panel-meta" id="search-meta"></span>
+      </div>
+      <div id="search-list" class="tab-list"></div>
+    </section>
+
+    <section class="panel" id="tabs-panel">
+      <div class="panel-head">
+        <h2><span class="glyph">//</span> <span data-i18n="openTabsTitle"></span></h2>
+        <span class="panel-meta" id="tabs-meta">0</span>
+      </div>
+      <div id="tab-list" class="tab-list"></div>
+    </section>
+
+    <section class="panel vault-panel" id="vault-panel">
+      <div class="panel-head">
+        <h2><span class="glyph">//</span> <span data-i18n="vaultTitle"></span> <em data-i18n="vaultSub"></em></h2>
+        <span class="panel-meta" id="vault-meta">0</span>
+      </div>
+      <div id="vault-list" class="tab-list"></div>
+    </section>
+
+    <footer class="foot">
+      <span class="glyph">✦</span> <em data-i18n="footQuote"></em>
     </footer>
-  </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

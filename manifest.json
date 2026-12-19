@@ -1,19 +1,34 @@
 {
   "manifest_version": 3,
-  "name": "Tab Manager",
-  "version": "1.0",
-  "description": "Manage and clean up your open tabs.",
+  "name": "Sessiz Sekme Kasası — Tab Vault",
+  "version": "1.0.0",
+  "description": "Gothic tab vault: akıllı sekme dondurma, RAM tasarrufu takibi, otomatik gruplama ve Ctrl+K hızlı arama.",
   "permissions": [
-    "tabs"
+    "tabs",
+    "tabGroups",
+    "storage",
+    "alarms"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Tab Manager",
-    "default_icon": "icon.svg"
+    "default_title": "Sessiz Sekme Kasası",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "quick-search": {
+      "description": "Tab Vault hızlı aramayı aç (Ctrl+K)"
+    }
   },
   "icons": {
-    "16": "icon.svg",
-    "48": "icon.svg",
-    "128": "icon.svg"
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   }
 }
