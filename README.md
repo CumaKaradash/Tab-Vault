@@ -3,6 +3,8 @@
 A Chrome tab manager dressed as a gothic, dark, chaotic work of art.
 It puts idle tabs to sleep, tracks RAM savings, groups tabs automatically, and searches everything instantly with `Ctrl+K`.
 
+<img src="docs/screenshot.png" alt="Tab Vault dashboard with open tabs grouped by site" width="560">
+
 ## Features
 
 - **Smart tab freezing:** Puts idle tabs to sleep with `chrome.tabs.discard`; frees RAM while keeping the tab in the tab strip. Never touches active, pinned, audible, protected, or whitelisted tabs. Tabs inside collapsed groups are put to sleep faster.
@@ -42,3 +44,7 @@ It puts idle tabs to sleep, tracks RAM savings, groups tabs automatically, and s
 ## Design
 
 Pinterest-moodboard energy: black film-grain ground, oxblood and amber accents, blackletter headings, tilted collage cards, wax seals, marquee strips, hairline frames, and occult runes. All visuals are generated with CSS/SVG; no external requests.
+
+## License
+
+[MIT](LICENSE)
